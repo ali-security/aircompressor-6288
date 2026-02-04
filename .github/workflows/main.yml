@@ -27,4 +27,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aircompressor-${{ matrix.java-version }}
-          path: target/aircompressor-0.27.jar
+          path: target/aircompressor-2.0.2.jar
