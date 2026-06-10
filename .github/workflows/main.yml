@@ -19,6 +19,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
+      - name: Resolve Dependencies
+        run: mvn dependency:resolve -B
+      - name: Seal Security
+        uses: seal-security/seal-security-action@main
+        with:
+          seal_token: ${{ secrets.SEAL_TOKEN }}
+          project_tag: moran-airsompressor
       - name: Maven Install
         run: mvn install -B -V -DskipTests -Dair.check.skip-all
       - name: Maven Tests
